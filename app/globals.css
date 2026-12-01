@@ -243,3 +243,22 @@ th { color: var(--text-dim); font-weight: 500; font-size: 12px; text-transform: 
 
 .clickable-row { cursor: pointer; transition: background 0.15s ease; }
 tr.clickable-row:hover { background: rgba(255, 255, 255, 0.03); }
+
+/* Protected PDF viewer: never print the document, and block text selection,
+   long-press save and image dragging on the page. */
+body.protected-document {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+@media print {
+  body.protected-document * {
+    display: none !important;
+  }
+  body.protected-document::after {
+    content: "Printing this document is not allowed.";
+    display: block;
+    padding: 40px;
+    font-size: 18px;
+  }
+}

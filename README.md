@@ -93,7 +93,7 @@ PDFs work exactly like video lessons: attach them to a course, and every student
 The older **Documents** tab (PDFs stored in Supabase, shared per student) still works as before.
 
 ## Security notes
-- Course PDFs: the server checks the `enrollments` table, then issues a Bunny link signed with the token key that expires in 10 minutes. The storage zone password and token key never reach the browser.
+- Course PDFs: the server checks the `enrollments` table, then issues a Bunny link signed with the token key that expires after 60 seconds. The storage zone password and token key never reach the browser.
 - The video URL is generated with a 2-hour expiring signed token, produced server-side, only after checking the `enrollments` table — so even a technical user inspecting the page can't get a working link to a course they're not enrolled in, and any link they do see expires quickly.
 - The `service_role` Supabase key must only ever live in Vercel's environment variables, never in the browser bundle — this project is already structured so it's only used inside `/api/admin/*` server routes.
 

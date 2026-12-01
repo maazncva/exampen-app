@@ -29,7 +29,7 @@ export default async function DocumentPage({ params }) {
   const { data: document } = await adminClient.from("documents").select("*").eq("id", params.id).single();
   if (!document) notFound();
 
-  const watermarkText = `${viewer.full_name || viewer.email} — ${new Date().toLocaleDateString()}`;
+  const watermarkText = [viewer.full_name, viewer.email, new Date().toLocaleDateString()].filter(Boolean).join(" · ");
 
   return (
     <div className="container">

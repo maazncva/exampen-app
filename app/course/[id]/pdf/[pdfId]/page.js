@@ -29,7 +29,8 @@ export default async function CoursePdfPage({ params }) {
     );
   }
 
-  const watermarkText = `${profile?.full_name || profile?.email || user.email} — ${new Date().toLocaleDateString()}`;
+  const email = profile?.email || user.email;
+  const watermarkText = [profile?.full_name, email, new Date().toLocaleDateString()].filter(Boolean).join(" · ");
 
   return (
     <div className="container">
